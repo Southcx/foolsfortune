@@ -11,6 +11,7 @@
 // would sit; its node's name is its path. Meshes of one material inside a piece are merged; the plumes and the barrier are left out.
 // Materials (shared by name across the file): mech-porcelain, mech-core, mech-trim, mech-gold, mech-labradorite, mech-jointshell,
 // mech-glow, mech-bore, mech-helm-void; the hangar's glazes (vfx/mechs/mechglaze.js) are laid over these at run time and not exported.
+//   node scripts/port/export-mechs.mjs --wearables   -> PORT/assets/mechs/mech_helms_capes.glb (every helm and back piece on each frame)
 //   node scripts/port/export-mechs.mjs   -> PORT/assets/mechs/mech_male_hero.glb, mech_female_doll.glb, mech_parts_index.json
 // ---------------------------------------------------------------------------------------
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -29,6 +30,8 @@ const { GUNBLADE_IDS } = await import(join(ROOT, 'src/vfx/mechs/parts/gunblades.
 const { CRADLE_IDS } = await import(join(ROOT, 'src/vfx/mechs/parts/cradles.js'));
 const { PAULDRONS } = await import(join(ROOT, 'src/vfx/mechs/parts/pauldrons.js'));
 const { HIPS } = await import(join(ROOT, 'src/vfx/mechs/parts/hips.js'));
+const { HELMS, wearHelm } = await import(join(ROOT, 'src/vfx/mechs/helms.js'));
+const { CAPES, wearCape } = await import(join(ROOT, 'src/vfx/mechs/capes.js'));
 
 const idsOf = (slot) => Object.entries(PARTS).filter(([, p]) => p.slot === slot).map(([id]) => id);
 const SKIP = (o) => [].concat(o.material).some((m) => m.isShaderMaterial || /plume|barrier/.test(m.name || ''));
@@ -57,10 +60,16 @@ function flipWinding(g) {
 function piece(path, meshes, mats) {
   const name = path.replace(/\//g, '_'); // (Godot and the glTF loaders drop '/', ':' and '.' from node names)
   const by = new Map();
+  const flat = []; // (an instanced mesh, the drums' ring's drums, unrolled into one copy an instance)
   for (const m of meshes) {
     m.updateWorldMatrix(true, false);
-    let g = m.geometry.clone().applyMatrix4(m.matrixWorld);
-    if (m.matrixWorld.determinant() < 0) flipWinding(g); // (a mirrored side's winding put back)
+    if (!m.isInstancedMesh) { flat.push([m, m.matrixWorld]); continue; }
+    if (/embers/.test(m.name)) continue; // (the flame halo's embers: particles, not a shape)
+    const im = new THREE.Matrix4(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, im); flat.push([m, new THREE.Matrix4().multiplyMatrices(m.matrixWorld, im)]); }
+  }
+  for (const [m, mw] of flat) {
+    let g = m.geometry.clone().applyMatrix4(mw);
+    if (mw.determinant() < 0) flipWinding(g); // (a mirrored side's winding put back)
     for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(k)) g.deleteAttribute(k);
     if (!g.attributes.normal) g.computeVertexNormals();
     const mat = [].concat(m.material)[0], key = mat.name || mat.type;
@@ -131,7 +140,43 @@ async function exportForm(form, file) {
   return index;
 }
 
+/** The wearables (vfx/mechs/helms.js, capes.js), worn by either frame: every helm and every back piece, on the hero and on the doll,
+ *  each as only its own meshes, standing where it is worn on that frame's default build. A cape's cloth is stepped STEPS frames first so
+ *  it hangs at rest; a helm's plumes are stepped too. One file: helms_<form>_<id>, capes_<form>_<id>. */
+async function exportWearables(file) {
+  const mats = new Map(), out = new THREE.Scene(), index = { file, helms: {}, capes: {} }, STEPS = 240;
+  const wear = (form, put) => {
+    const world = new THREE.Scene(), B = new MechPartsBody(null, { form }); world.add(B.group);
+    B.build({ ...CLAY_FRAME, weaponL: 'fist', weaponR: 'fist' }); B.group.updateMatrixWorld(true);
+    wearHelm(B, null); B.group.updateMatrixWorld(true); // (the doll's default helm off: the frame bare)
+    const before = new Set(); world.traverse((o) => before.add(o));
+    const h = put(B, world);
+    for (let i = 0; i < STEPS; i++) { world.updateMatrixWorld(true); h?.update?.(1 / 60); }
+    world.updateMatrixWorld(true);
+    const got = []; world.traverse((o) => { if (o.isMesh && !before.has(o) && !SKIP(o) && o.visible !== false) got.push(o); });
+    return got;
+  };
+  let z = 0;
+  for (const form of ['hero', 'doll']) {
+    const helms = Object.keys(HELMS).map((id) => piece(`helms/${form}/${id}`, wear(form, (B, w) => wearHelm(B, id, w)), mats));
+    row(out, `helms/${form}`, z, helms, 1.5); index.helms[form] = Object.fromEntries(helms.map((p) => [p.name.split('_').pop(), p.userData.tris])); z += 10;
+  }
+  for (const form of ['hero', 'doll']) {
+    const capes = Object.keys(CAPES).map((id) => piece(`capes/${form}/${id}`, wear(form, (B, w) => { B.capeId = id; return wearCape(B, id, w); }), mats));
+    row(out, `capes/${form}`, z, capes, 4); index.capes[form] = Object.fromEntries(capes.map((p) => [p.name.split('_').pop(), p.userData.tris])); z += 20;
+  }
+  const glb = await new GLTFExporter().parseAsync(out, { binary: true, onlyVisible: false });
+  writeFileSync(join(OUT, file), Buffer.from(glb));
+  index.bytes = glb.byteLength; index.materials = [...mats.keys()];
+  return index;
+}
+
 mkdirSync(OUT, { recursive: true });
+if (process.argv.includes('--wearables')) {
+  const w = await exportWearables('mech_helms_capes.glb');
+  writeFileSync(join(OUT, 'mech_helms_capes_index.json'), JSON.stringify(w, null, 1));
+  console.log(w.file, (w.bytes / 1e6).toFixed(1), 'MB', JSON.stringify(w.capes)); process.exit(0);
+}
 const male = await exportForm('hero', 'mech_male_hero.glb');
 const female = await exportForm('doll', 'mech_female_doll.glb');
 writeFileSync(join(OUT, 'mech_parts_index.json'), JSON.stringify({ male, female }, null, 1));
