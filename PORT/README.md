@@ -12,6 +12,8 @@ under `PORT/` is loaded only when a task needs it. Sizes are given so you can bu
 | `PORT/briefs/04-spirit-garden.md` | the Spirit Garden: planetoids, the Jar's hop, the hand's strokes, clay, water, plants, plots, the press, seeds | porting the garden |
 | `PORT/briefs/05-systems.md` | a short brief for every other system: tools, combat, creatures, duels, Raceway, Emocean, Wells, mechs, casino ... | porting one of those |
 | `PORT/briefs/neuralese.md` (89 KB) | neuralese whole: the language, its roots, the running hand, the Comb, the numerals, the runes, and the code that draws them | porting anything that writes neuralese |
+| `docs/VISUAL-LANGUAGE.md` | the game's visual language in one file (Calissa's): the look, palettes, materials, UI dress | porting a look or the UI |
+| `ost/Fools_Fortune_OST.zip` (68 MB), `ost/TRACKLIST.txt` | the soundtrack rendered: 53 tracks as MP3 (Wanda's) | porting the music |
 | `PORT/FILEMAP.md` (250 KB) | one line a source module (2,159), from its header, by folder | **grep it**, never load it whole |
 | `PORT/EVENTS.md` (63 KB) | every event name on the bus (1,190), who emits it, who hears it | grep it |
 | `PORT/data/` (1.8 MB JSON) | every data table exported as JSON (211 modules; 928 achievements); `data/INDEX.json` lists them | load the table you need |
