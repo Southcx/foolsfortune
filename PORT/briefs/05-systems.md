@@ -128,6 +128,8 @@ number physics (`frame.js`: a = F/m, the stride as a pendulum, Froude's walking 
 props to swing, joints that fracture and snap, a part's special (a god power at the frame's scale). **The toy city** (`destruction.js`,
 `adobe/*`): 101 adobe buildings as 1 m voxel cells, carved by blows, collapsing on support, fire as a cellular automaton (`fire.js`).
 Giants (the straw giant, the dune colossus) with barriers; smash challenges; a Punch-Out boxing ring (`ring.js`).
+The parts are drawn in code (`vfx/mechs/parts/*`, signed-distance sculpts meshed by surface nets); they are exported as models in
+`PORT/assets/mechs/` (the hero frame and the doll frame, one file each: `node scripts/port/export-mechs.mjs`).
 
 ## Raku's Bazaar: the casino (`progress/casino/*`, `world/bazaar/*`, `world/entropy/*`)
 

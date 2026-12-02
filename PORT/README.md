@@ -126,6 +126,7 @@ GPUParticles3D and small shader meshes, one scene per effect, played by name fro
 | the Courier's model | `src/assets/courier.glb` (its rig: 50 driven bones plus `spine005`, a second neck bone) | import the glb directly |
 | the Courier's 386 animation clips | `source_assets/Courier/courier_anims_{move,melee,skiff,emotes,social}.glb` (baked into `src/assets/clips/*.bin` for the web) | import the **glbs**, not the bins; an AnimationLibrary each |
 | the Solar Skiff, god hand, Pneuka Jar | `src/assets/solarskiff.glb`, `godhand.glb`, `pneuka.glb`; sources `source_assets/Courier/*.blend` | glb, or the .blend through Godot's Blender import |
+| the hangar's mechs, every part | `PORT/assets/mechs/mech_male_hero.glb` (the hero frame), `mech_female_doll.glb` (the doll frame): the default frame assembled, every part of every slot, and the variants (gunblades, cradle mounts, pauldrons, hip pieces; the doll's figures and harnesses); `mech_parts_index.json` lists them with triangle counts; built from the JS by `node scripts/port/export-mechs.mjs` | glb; each piece a node `parts_<slot>_<id>` or `variants_<kind>_<id>`, in place on the frame |
 | creatures | `src/assets/slipjelly.glb`, `lantern_wisp.glb`, `clapperjar.glb`; sources in `source_assets/` | glb |
 | psyguns | `src/assets/psygun*.glb` | glb |
 | textures, fonts, tarot, sky paintings | `src/assets/*` (webp, png) | import as is |

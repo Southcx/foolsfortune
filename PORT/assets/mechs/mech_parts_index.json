@@ -1,0 +1,211 @@
+{
+ "male": {
+  "form": "hero",
+  "file": "mech_male_hero.glb",
+  "assembled": {
+   "tris": 223736,
+   "height": 13.18
+  },
+  "parts": {
+   "head": {
+    "clayHead": 7588,
+    "watcherHead": 4432
+   },
+   "core": {
+    "clayCore": 46990,
+    "kilnCore": 24130,
+    "lightCore": 21290
+   },
+   "arms": {
+    "clayArms": 99632,
+    "strongArms": 79912,
+    "quickArms": 80352
+   },
+   "legs": {
+    "clayLegs": 64138,
+    "springLegs": 70246,
+    "crabLegs": 62074,
+    "treadLegs": 19518
+   },
+   "booster": {
+    "clayBooster": 4120,
+    "highBooster": 4212
+   },
+   "generator": {
+    "clayGenerator": 1268,
+    "bigGenerator": 2640,
+    "lightGenerator": 416
+   },
+   "back": {
+    "missiles": 2872,
+    "shield": 2256,
+    "flamer": 5184
+   },
+   "weapon": {
+    "fist": 27988,
+    "bigGun": 28672,
+    "greatBlade": 33516
+   }
+  },
+  "variants": {
+   "gunblade": {
+    "gunblade": 33516,
+    "pepperbox": 33716,
+    "bayonet": 32888,
+    "wheellock": 31504,
+    "gatling": 33708,
+    "saya": 31534
+   },
+   "cradle": {
+    "boss": 1968,
+    "sunk": 7248,
+    "kiln": 7180,
+    "yoke": 12032,
+    "halo": 7220
+   },
+   "pauldron": {
+    "default": 2352,
+    "osode": 8152,
+    "zaku": 2880,
+    "wing": 2016,
+    "spaulder": 6992,
+    "disc": 7336,
+    "horn": 5072,
+    "puff": 1632
+   },
+   "hip": {
+    "crinoline": 8416,
+    "tassets": 11992,
+    "kusazuri": 15532,
+    "pteruges": 11264
+   }
+  },
+  "bytes": 32202696,
+  "materials": [
+   "mech-porcelain",
+   "mech-core",
+   "mech-trim",
+   "mech-gold",
+   "mech-glow",
+   "mech-jointshell",
+   "mech-bore",
+   "mech-labradorite"
+  ]
+ },
+ "female": {
+  "form": "doll",
+  "file": "mech_female_doll.glb",
+  "assembled": {
+   "tris": 161494,
+   "height": 13.38
+  },
+  "parts": {
+   "head": {
+    "clayHead": 2820,
+    "watcherHead": 2820
+   },
+   "core": {
+    "clayCore": 38658,
+    "kilnCore": 41334,
+    "lightCore": 41490
+   },
+   "arms": {
+    "clayArms": 43568,
+    "strongArms": 49064,
+    "quickArms": 42224
+   },
+   "legs": {
+    "clayLegs": 71060,
+    "springLegs": 72364,
+    "crabLegs": 79236,
+    "treadLegs": 43988
+   },
+   "booster": {
+    "clayBooster": 4120,
+    "highBooster": 4212
+   },
+   "generator": {
+    "clayGenerator": 1268,
+    "bigGenerator": 2640,
+    "lightGenerator": 416
+   },
+   "back": {
+    "missiles": 2872,
+    "shield": 2256,
+    "flamer": 5184
+   },
+   "weapon": {
+    "fist": 10640,
+    "bigGun": 12412,
+    "greatBlade": 17256
+   }
+  },
+  "variants": {
+   "gunblade": {
+    "gunblade": 17256,
+    "pepperbox": 17456,
+    "bayonet": 16628,
+    "wheellock": 15244,
+    "gatling": 17448,
+    "saya": 15274
+   },
+   "cradle": {
+    "boss": 4476,
+    "sunk": 7248,
+    "kiln": 7180,
+    "yoke": 12032,
+    "halo": 7220
+   },
+   "pauldron": {
+    "default": 1152,
+    "osode": 8152,
+    "zaku": 2880,
+    "wing": 2016,
+    "spaulder": 6992,
+    "disc": 7336,
+    "horn": 5072,
+    "puff": 1632
+   },
+   "hip": {
+    "crinoline": 8512,
+    "tassets": 11152,
+    "kusazuri": 15612,
+    "pteruges": 11264
+   },
+   "figure": {
+    "d": 105242,
+    "a": 108442,
+    "b": 103494,
+    "c": 106338
+   },
+   "harness": {
+    "halter": 11194,
+    "highcut": 15418,
+    "coins": 15934,
+    "cords": 29650,
+    "nouveau": 18206,
+    "garters": 16550,
+    "bows": 16282,
+    "corset": 24746,
+    "sling": 28770,
+    "rope": 61230,
+    "mucha": 10274,
+    "crisscross": 38498,
+    "swag": 36834,
+    "obi": 17634
+   }
+  },
+  "bytes": 44551448,
+  "materials": [
+   "mech-porcelain",
+   "mech-trim",
+   "mech-gold",
+   "mech-helm-void",
+   "mech-glow",
+   "mech-core",
+   "mech-bore",
+   "mech-jointshell",
+   "mech-labradorite"
+  ]
+ }
+}
