@@ -11,6 +11,7 @@ under `PORT/` is loaded only when a task needs it. Sizes are given so you can bu
 | `PORT/briefs/03-godhand.md` | the god hand, its Pneuka Jar, the island's matter, god arts and powers, miracles, creations, rejection | porting the god hand |
 | `PORT/briefs/04-spirit-garden.md` | the Spirit Garden: planetoids, the Jar's hop, the hand's strokes, clay, water, plants, plots, the press, seeds | porting the garden |
 | `PORT/briefs/05-systems.md` | a short brief for every other system: tools, combat, creatures, duels, Raceway, Emocean, Wells, mechs, casino ... | porting one of those |
+| `PORT/briefs/neuralese.md` (89 KB) | neuralese whole: the language, its roots, the running hand, the Comb, the numerals, the runes, and the code that draws them | porting anything that writes neuralese |
 | `PORT/FILEMAP.md` (250 KB) | one line a source module (2,159), from its header, by folder | **grep it**, never load it whole |
 | `PORT/EVENTS.md` (63 KB) | every event name on the bus (1,190), who emits it, who hears it | grep it |
 | `PORT/data/` (1.8 MB JSON) | every data table exported as JSON (211 modules; 928 achievements); `data/INDEX.json` lists them | load the table you need |
